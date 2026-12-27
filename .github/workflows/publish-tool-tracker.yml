@@ -45,7 +45,14 @@ jobs:
             milwaukee-packout-48-22-8425.jpg \
             milwaukee-packout-48-22-8445.jpg \
             milwaukee-packout-48-22-8497.jpg \
-            milwaukee-packout-48-22-8485.jpg
+            milwaukee-packout-48-22-8485.jpg \
+            milwaukee-logo.svg \
+            milwaukee-badge.png \
+            milwaukee-icon-192.png \
+            milwaukee-icon-512.png \
+            milwaukee-apple-touch-icon.png \
+            milwaukee-level-mlbx24.jpg \
+            milwaukee-level-mlbx48.jpg
           do
             curl -fsSL "$base/assets-b64/$name.b64" | base64 -d > "tool-tracker/assets/$name"
             test -s "tool-tracker/assets/$name"
