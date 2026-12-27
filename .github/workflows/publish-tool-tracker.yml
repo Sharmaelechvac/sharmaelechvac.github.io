@@ -1,0 +1,60 @@
+name: Publish Tool Tracker folder
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-tool-tracker.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy Tool Tracker into this Pages site
+        run: |
+          set -euo pipefail
+          mkdir -p tool-tracker/assets
+          base=https://raw.githubusercontent.com/Sharmaelechvac/tool-tracker/main
+          for f in index.html app.js styles.css manifest.json tools-seed.json; do
+            curl -fsSL "$base/$f" -o "tool-tracker/$f"
+          done
+          touch tool-tracker/.nojekyll
+          for name in \
+            amzcnc-knockout-kit.jpg \
+            apple-touch-icon.png \
+            icon-192.png \
+            icon-512.png \
+            milwaukee-48-59-1812.jpg \
+            milwaukee-contractor-bag.jpg \
+            milwaukee-m12-2448-20.jpg \
+            milwaukee-m12-2529-20.jpg \
+            milwaukee-m12-3450-20.jpg \
+            milwaukee-m18-2613-20.jpg \
+            milwaukee-m18-2625-20.jpg \
+            milwaukee-m18-2626-20.jpg \
+            milwaukee-m18-2735-20.jpg \
+            milwaukee-m18-3601-20.jpg \
+            milwaukee-m18-3650-20.jpg \
+            milwaukee-m18-48-11-1820.jpg \
+            milwaukee-m18-48-11-1840.jpg \
+            milwaukee-m18-48-11-1850.jpg \
+            sharma-logo.png
+          do
+            curl -fsSL "$base/assets-b64/$name.b64" | base64 -d > "tool-tracker/assets/$name"
+            test -s "tool-tracker/assets/$name"
+          done
+          ls -la tool-tracker tool-tracker/assets
+      - name: Commit Tool Tracker folder
+        run: |
+          git config user.name "Sharmaelechvac"
+          git config user.email "jsharma3901@gmail.com"
+          git add tool-tracker
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Publish Tool Tracker"
+            git push
+          fi
+
