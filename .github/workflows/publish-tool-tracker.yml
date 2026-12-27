@@ -40,7 +40,12 @@ jobs:
             milwaukee-m18-48-11-1820.jpg \
             milwaukee-m18-48-11-1840.jpg \
             milwaukee-m18-48-11-1850.jpg \
-            sharma-logo.png
+            sharma-logo.png \
+            milwaukee-packout-48-22-8440.jpg \
+            milwaukee-packout-48-22-8425.jpg \
+            milwaukee-packout-48-22-8445.jpg \
+            milwaukee-packout-48-22-8497.jpg \
+            milwaukee-packout-48-22-8485.jpg
           do
             curl -fsSL "$base/assets-b64/$name.b64" | base64 -d > "tool-tracker/assets/$name"
             test -s "tool-tracker/assets/$name"
