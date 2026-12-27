@@ -52,7 +52,8 @@ jobs:
             milwaukee-icon-512.png \
             milwaukee-apple-touch-icon.png \
             milwaukee-level-mlbx24.jpg \
-            milwaukee-level-mlbx48.jpg
+            milwaukee-level-mlbx48.jpg \
+            milwaukee-m12-2420-20.jpg
           do
             curl -fsSL "$base/assets-b64/$name.b64" | base64 -d > "tool-tracker/assets/$name"
             test -s "tool-tracker/assets/$name"
