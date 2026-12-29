@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#162B5A" id="themeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEC Drill">
+  <meta name="application-name" content="NEC Drill">
+  <meta name="format-detection" content="telephone=no">
+  <title>Daily NEC Drill · Sharma Electric &amp; HVAC</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=2026-12-29.v1.2">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('sharmaNecDrill.theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-logo" id="brandLogo" src="assets/sharma-logo-white-header.png" alt="Sharma Electric &amp; HVAC" width="103" height="20">
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div class="brand-text">
+            <div class="brand-title" id="pageTitle">Daily NEC Drill</div>
+            <div class="brand-sub" id="pageSub">NEC 2023 · FL FBC-R</div>
+          </div>
+        </div>
+        <button class="exit-btn hidden" id="exitDrillBtn" type="button" aria-label="Exit drill and return to Today">Exit</button>
+        <button class="crew-chip hidden" id="headerCrewBtn" type="button" aria-label="Switch crew member"></button>
+      </div>
+    </header>
+
+    <main id="main" class="main" role="main"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Main navigation">
+      <div class="tabbar-inner">
+      <button class="tab active" data-tab="today" id="tabToday" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Today</span>
+      </button>
+      <button class="tab" data-tab="history" id="tabHistory" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>History</span>
+      </button>
+      <button class="tab" data-tab="coach" id="tabCoach" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V9m6 7V5m6 11v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Coach</span>
+      </button>
+      <button class="tab" data-tab="settings" id="tabSettings" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.7-1.3-1.8-3.1-2 .8a7.5 7.5 0 0 0-2.6-1.5L14.3 3h-4.6l-.4 2.4a7.5 7.5 0 0 0-2.6 1.5l-2-.8-1.8 3.1 1.7 1.3a7.6 7.6 0 0 0 0 3l-1.7 1.3 1.8 3.1 2-.8a7.5 7.5 0 0 0 2.6 1.5l.4 2.4h4.6l.4-2.4a7.5 7.5 0 0 0 2.6-1.5l2 .8 1.8-3.1-1.7-1.3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Settings</span>
+      </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Clean Modal Sheet (used for Add Custom Question & Crew Switcher) -->
+  <div class="sheet-backdrop hidden" id="sheetBackdrop"></div>
+  <section class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <button class="text-btn" id="sheetCancel" type="button">Cancel</button>
+      <h2 id="sheetTitle">Sheet</h2>
+      <button class="text-btn strong" id="sheetDone" type="button">Save</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js?v=2026-12-29.v1.2"></script>
+  <script src="daily-schedule.js?v=2026-12-29.v1.2"></script>
+  <script src="random-bank.js?v=2026-12-29.v1.2"></script>
+  <script src="sync.js?v=2026-12-29.v1.2"></script>
+  <script src="app.js?v=2026-12-29.v1.2"></script>
+</body>
+</html>
