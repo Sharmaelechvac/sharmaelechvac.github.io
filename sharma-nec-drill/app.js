@@ -14,8 +14,6 @@
   // Ephemeral UI state for current question
   var ui = {
     paused: false,
-    accordionOpen: false,
-    walkthroughStep: 1,
     reflectionDraft: ""
   };
 
@@ -268,8 +266,6 @@
       answeredCount: 0,
       correctCount: 0
     };
-    ui.accordionOpen = false;
-    ui.walkthroughStep = 1;
     ui.paused = false;
     ui.randomActive = true;
     window.NecSync.saveState(state);
@@ -286,8 +282,6 @@
       index: 0,
       answers: []
     };
-    ui.accordionOpen = false;
-    ui.walkthroughStep = 1;
     ui.reflectionDraft = "";
     ui.paused = false;
     window.NecSync.saveState(state);
@@ -434,24 +428,12 @@
     var feedbackHtml = "";
     if (isAnswered) {
       var steps = Array.isArray(q.walkthrough) ? q.walkthrough : [];
-      var shownCount = Math.min(ui.walkthroughStep, steps.length);
-      var stepsHtml = "";
-      for (var k = 0; k < shownCount; k++) {
-        stepsHtml +=
-          '<li class="walkthrough-step">' +
-            '<span class="step-num">' + (k + 1) + '</span>' +
-            '<span>' + esc(steps[k]) + '</span>' +
-          '</li>';
-      }
-
-      var wtActions = "";
-      if (shownCount < steps.length) {
-        wtActions =
-          '<div class="walkthrough-actions">' +
-            '<button type="button" class="btn btn-secondary btn-sm" id="nextStepBtn">Next Step (' + (shownCount + 1) + ' of ' + steps.length + ')</button>' +
-            '<button type="button" class="btn btn-ghost btn-sm" id="showAllStepsBtn">Show All</button>' +
-          '</div>';
-      }
+      var stepsHtml = steps.map(function (step, k) {
+        return '<li class="walkthrough-step">' +
+          '<span class="step-num">' + (k + 1) + '</span>' +
+          '<span>' + esc(step) + '</span>' +
+        '</li>';
+      }).join("");
 
       feedbackHtml =
         '<section class="feedback-card ' + (currentAnswer.correct ? "is-correct" : "is-wrong") + '">' +
@@ -462,18 +444,14 @@
             '<span class="citation-pill">' + esc(q.citation) + '</span>' +
           '</div>' +
           '<p class="takeaway-text">' + esc(q.takeaway) + '</p>' +
-          '<div class="accordion">' +
-            '<button type="button" class="accordion-trigger" id="walkthroughToggle" aria-expanded="' + (ui.accordionOpen ? "true" : "false") + '">' +
-              '<span>Work Me Through It &amp; Common Trap</span>' +
-              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '</button>' +
-            '<div class="accordion-body' + (ui.accordionOpen ? "" : " hidden") + '" id="walkthroughBody">' +
-              (q.examTrap
-                ? '<div class="trap-box"><div class="trap-label">Common Exam / Field Trap</div><p class="trap-text">' + esc(q.examTrap) + '</p></div>'
-                : "") +
-              '<ol class="walkthrough-list">' + stepsHtml + '</ol>' +
-              wtActions +
-            '</div>' +
+          '<div class="worked-solution" id="walkthroughBody">' +
+            (steps.length
+              ? '<h2 class="worked-solution-title">Step-by-Step Worked Solution</h2>' +
+                '<ol class="walkthrough-list">' + stepsHtml + '</ol>'
+              : "") +
+            (q.examTrap
+              ? '<div class="trap-box"><div class="trap-label">Common Exam / Field Trap</div><p class="trap-text">' + esc(q.examTrap) + '</p></div>'
+              : "") +
           '</div>' +
         '</section>' +
         '<button type="button" class="btn btn-primary" id="nextQuestionBtn">' +
@@ -1059,35 +1037,21 @@
         member.sectionStats[q.section].seen += 1;
         if (!isCorrect) member.sectionStats[q.section].missed += 1;
 
-        ui.accordionOpen = false;
-        ui.walkthroughStep = 1;
         window.NecSync.saveState(state);
         render();
+        // Bring the answer and its full solution into view below the sticky header.
+        var feedback = document.querySelector(".feedback-card");
+        if (feedback) {
+          var header = document.getElementById("topbar");
+          var offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+          var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({
+            top: Math.max(0, window.scrollY + feedback.getBoundingClientRect().top - offset),
+            behavior: reducedMotion ? "auto" : "smooth"
+          });
+        }
       });
     });
-
-    // Accordion + Walkthrough steps
-    var wtToggle = document.getElementById("walkthroughToggle");
-    if (wtToggle) {
-      wtToggle.addEventListener("click", function () {
-        ui.accordionOpen = !ui.accordionOpen;
-        render();
-      });
-    }
-    var nextStepBtn = document.getElementById("nextStepBtn");
-    if (nextStepBtn) {
-      nextStepBtn.addEventListener("click", function () {
-        ui.walkthroughStep += 1;
-        render();
-      });
-    }
-    var showAllBtn = document.getElementById("showAllStepsBtn");
-    if (showAllBtn) {
-      showAllBtn.addEventListener("click", function () {
-        ui.walkthroughStep = 99;
-        render();
-      });
-    }
 
     // Next Question
     var nextQBtn = document.getElementById("nextQuestionBtn");
@@ -1104,8 +1068,6 @@
             }
           }
           rp.answers = [];
-          ui.accordionOpen = false;
-          ui.walkthroughStep = 1;
           window.NecSync.saveState(state);
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1113,8 +1075,6 @@
         }
         if (!member || !member.inProgress) return;
         member.inProgress.index += 1;
-        ui.accordionOpen = false;
-        ui.walkthroughStep = 1;
         window.NecSync.saveState(state);
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });

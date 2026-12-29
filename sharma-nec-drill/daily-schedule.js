@@ -1,4 +1,4 @@
-// Planned Daily Drill schedule — Day 1–36, 180 verified NEC 2023 + FL FBC questions assigned by day.
+// Planned Daily Drill schedule — Day 1–40, 200 verified NEC 2023 + FL FBC questions assigned by day.
 // Source of truth for the scheduled daily pool. questions.js remains the audited bank this file organizes.
 (function () {
   var bank = Array.isArray(window.NEC_DEFAULT_QUESTIONS) ? window.NEC_DEFAULT_QUESTIONS : [];
@@ -403,6 +403,50 @@
               "nec-178",
               "nec-179",
               "nec-180"
+          ]
+      },
+      {
+          "day": 37,
+          "title": "Plenums, Kitchen Loads, Switches & Feeder Taps",
+          "questionIds": [
+              "nec-181",
+              "nec-182",
+              "nec-183",
+              "nec-184",
+              "nec-185"
+          ]
+      },
+      {
+          "day": 38,
+          "title": "Motor Feeders, VFDs & Motor Protection",
+          "questionIds": [
+              "nec-186",
+              "nec-187",
+              "nec-188",
+              "nec-189",
+              "nec-190"
+          ]
+      },
+      {
+          "day": 39,
+          "title": "Fault Current, Grounding & Florida Engineering Rules",
+          "questionIds": [
+              "nec-191",
+              "nec-192",
+              "nec-193",
+              "nec-194",
+              "nec-195"
+          ]
+      },
+      {
+          "day": 40,
+          "title": "Final Review: Boxes, Derating, Voltage Drop & Loads",
+          "questionIds": [
+              "nec-196",
+              "nec-197",
+              "nec-198",
+              "nec-199",
+              "nec-200"
           ]
       }
   ];
