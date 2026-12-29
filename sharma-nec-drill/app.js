@@ -775,7 +775,7 @@
     var scheduleHtml =
       '<details class="card schedule-card">' +
         '<summary class="schedule-summary">Planned Daily Schedule</summary>' +
-        '<p class="card-sub" style="margin:8px 0 10px;">Today is Day ' + todayPlan.day + ' · ' + esc(todayPlan.title) + '. The 6-day plan repeats by calendar date.</p>' +
+        '<p class="card-sub" style="margin:8px 0 10px;">Today is Day ' + todayPlan.day + ' · ' + esc(todayPlan.title) + '. The ' + scheduleDays().length + '-day plan (' + getDailyQuestions().length + ' scheduled questions) repeats by calendar date.</p>' +
         scheduleDays().map(function (d) {
           var ids = (d.questionIds || []).slice();
           (state.customQuestions || []).forEach(function (q) {
@@ -818,7 +818,7 @@
       '<section class="card">' +
         '<div class="section-eyebrow">Question Bank &amp; Backup</div>' +
         '<div class="list-row">' +
-          '<div><strong>' + allCount + ' Questions Loaded</strong><div class="weak-topic">30 NEC 2023 + FL FBC-R · ' + customCount + ' custom</div></div>' +
+          '<div><strong>' + allCount + ' Questions Loaded</strong><div class="weak-topic">' + getDailyQuestions().length + ' scheduled daily · ' + getRandomBank().length + ' random practice · NEC 2023 + FL FBC-R · ' + customCount + ' custom</div></div>' +
         '</div>' +
         '<div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">' +
           '<button type="button" class="btn btn-secondary" id="settingsExportBtn">Export Backup JSON</button>' +
@@ -882,7 +882,7 @@
     var body =
       '<div class="field"><label for="cqPrompt">Question Prompt *</label><textarea class="textarea" id="cqPrompt" style="min-height:80px;" placeholder="Enter the NEC 2023 or field question..."></textarea></div>' +
       '<div class="field"><label for="cqCitation">NEC 2023 Citation *</label><input class="input" id="cqCitation" type="text" placeholder="e.g. NEC 2023 · 210.8(F) & FL FBC-R E3408.1"></div>' +
-      '<div class="field"><label for="cqAssign">Assign to</label><select class="select" id="cqAssign"><option value="random">Random Bank</option><option value="1">Day 1 · GFCI, AFCI &amp; Florida HVAC Exemption</option><option value="2">Day 2 · Grounding, Bonding &amp; Small Conductors</option><option value="3">Day 3 · Ampacity, Box Fill &amp; Kitchen/Bath Circuits</option><option value="4">Day 4 · Dwelling Receptacles, Services &amp; Load Calcs</option><option value="5">Day 5 · Wiring Methods, Support &amp; HVAC Disconnects</option><option value="6">Day 6 · HVAC Sizing, Commercial &amp; Lighting</option></select></div>' +
+      '<div class="field"><label for="cqAssign">Assign to</label><select class="select" id="cqAssign"><option value="random">Random Bank</option>' + scheduleDays().map(function (d) { return '<option value="' + d.day + '">Day ' + d.day + ' · ' + esc(d.title) + '</option>'; }).join("") + '</select></div>' +
       '<div class="field"><label for="cqTopic">Topic</label>' +
         '<select class="select" id="cqTopic">' +
           '<option>GFCI &amp; AFCI</option>' +
