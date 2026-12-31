@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#162B5A" id="themeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Roberto's Portal">
+  <meta name="application-name" content="Roberto's Portal">
+  <meta name="format-detection" content="telephone=no">
+  <title>Roberto's Portal · Sharma Electric &amp; HVAC</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../sharma-nec-drill/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../sharma-nec-drill/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=2026-12-31.1">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('sharmaRobertoPortal.theme');
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            id="brandLogo"
+            src="../sharma-nec-drill/assets/sharma-logo-white-header.png"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://sharmaelechvac.github.io/sharma-nec-drill/assets/sharma-logo-white-header.png';}"
+            alt="Sharma Electric &amp; HVAC"
+            width="103"
+            height="20"
+          >
+          <span class="brand-divider" aria-hidden="true"></span>
+          <div class="brand-text">
+            <div class="brand-title" id="pageTitle">Roberto's Portal</div>
+            <div class="brand-sub" id="pageSub">Field Hub · Electrical</div>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle Light or Dark mode" title="Toggle Light / Dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="main" role="main"></main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Portal navigation">
+      <div class="tabbar-inner">
+        <button class="tab-btn active" type="button" data-tab="home" aria-current="page">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+          </svg>
+          <span>Home</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="day">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>My Day</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="drawings">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5"/>
+          </svg>
+          <span>Drawings</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="learn">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Learn</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Quick-Reference / Standards Drawer -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-kicker" id="sheetKicker">NEC 2023 · Field Quick Reference</div>
+        <h2 class="sheet-title" id="sheetTitle">Reference</h2>
+      </div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </aside>
+
+  <script src="app.js?v=2026-12-31.1" defer></script>
+</body>
+</html>

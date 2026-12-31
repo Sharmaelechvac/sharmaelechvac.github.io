@@ -1,0 +1,23 @@
+{
+  "name": "Roberto's Portal — Sharma Electric & HVAC",
+  "short_name": "Roberto's Portal",
+  "description": "Roberto's field portal: My Day, Time Clock, Drawings & Prints, Daily NEC Drill, and Field Education.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F9",
+  "theme_color": "#162B5A",
+  "icons": [
+    {
+      "src": "../sharma-nec-drill/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../sharma-nec-drill/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
