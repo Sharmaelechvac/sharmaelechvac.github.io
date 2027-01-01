@@ -10,10 +10,10 @@
   };
 
   const LOGOS = {
-    bmw: "./logos/bmw.svg",
-    ford: "./logos/ford.svg",
-    tesla: "./logos/tesla-t.svg",
-    rover: "./logos/landrover.svg",
+    bmw: "https://sanjay-garage-api.sharma-crew.workers.dev/logos/bmw.svg",
+    ford: "https://sanjay-garage-api.sharma-crew.workers.dev/logos/ford.svg",
+    tesla: "https://sanjay-garage-api.sharma-crew.workers.dev/logos/tesla-t.svg",
+    rover: "https://sanjay-garage-api.sharma-crew.workers.dev/logos/landrover.svg",
   };
 
   function esc(str) {
